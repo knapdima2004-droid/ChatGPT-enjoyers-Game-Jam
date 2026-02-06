@@ -1,0 +1,164 @@
+[gd_scene load_steps=6 format=3 uid="uid://cnoneuc001"]
+
+[ext_resource type="Script" path="res://scripts/levels/non_euclidean.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://street1.tscn" id="2_map"]
+[ext_resource type="PackedScene" uid="uid://ctdplayer001" path="res://scenes/player/top_down_player.tscn" id="3_player"]
+[ext_resource type="Texture2D" path="res://news_assets/door_portal.png" id="4_portal"]
+[ext_resource type="Texture2D" path="res://news_assets/exit_sign.png" id="5_exit"]
+
+[sub_resource type="RectangleShape2D" id="shape_trigger"]
+size = Vector2(60, 200)
+
+[sub_resource type="RectangleShape2D" id="shape_corridor_end"]
+size = Vector2(60, 200)
+
+[node name="NonEuclidean" type="Node2D"]
+script = ExtResource("1_level")
+
+[node name="Map" parent="." instance=ExtResource("2_map")]
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(0, -200)
+
+[node name="LoopRoom" type="Node2D" parent="."]
+
+[node name="DoorTrigger" type="Area2D" parent="LoopRoom"]
+position = Vector2(800, -300)
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="LoopRoom/DoorTrigger"]
+shape = SubResource("shape_trigger")
+
+[node name="Visual" type="Sprite2D" parent="LoopRoom/DoorTrigger"]
+texture = ExtResource("4_portal")
+scale = Vector2(0.25, 0.25)
+
+[node name="Label" type="Label" parent="LoopRoom/DoorTrigger"]
+offset_left = -40.0
+offset_top = -90.0
+offset_right = 40.0
+offset_bottom = -65.0
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.7, 0.3, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+text = "DOOR"
+horizontal_alignment = 1
+
+[node name="CeilingSpawn" type="Marker2D" parent="LoopRoom"]
+position = Vector2(-200, -350)
+
+[node name="InfiniteCorridor" type="Node2D" parent="."]
+visible = false
+process_mode = 4
+
+[node name="CorridorEnd" type="Area2D" parent="InfiniteCorridor"]
+position = Vector2(1000, 500)
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="InfiniteCorridor/CorridorEnd"]
+shape = SubResource("shape_corridor_end")
+
+[node name="CorridorStart" type="Area2D" parent="InfiniteCorridor"]
+position = Vector2(-800, 500)
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="InfiniteCorridor/CorridorStart"]
+shape = SubResource("shape_corridor_end")
+
+[node name="CorridorBack" type="Area2D" parent="InfiniteCorridor"]
+position = Vector2(-1100, 500)
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="InfiniteCorridor/CorridorBack"]
+shape = SubResource("shape_corridor_end")
+
+[node name="Visual" type="Sprite2D" parent="InfiniteCorridor/CorridorBack"]
+texture = ExtResource("5_exit")
+scale = Vector2(0.3, 0.3)
+
+[node name="Label" type="Label" parent="InfiniteCorridor/CorridorBack"]
+offset_left = -60.0
+offset_top = -90.0
+offset_right = 60.0
+offset_bottom = -65.0
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.3, 1, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+text = "← BACK"
+horizontal_alignment = 1
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="ObjectiveLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 500.0
+offset_bottom = 45.0
+theme_override_colors/font_color = Color(1, 0.9, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 16
+text = "Find the exit"
+
+[node name="DeviceLabel" type="Label" parent="UI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -220.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 40.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.3, 1, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 14
+text = "Device: 100%"
+horizontal_alignment = 2
+
+[node name="GlitchOverlay" type="ColorRect" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="DialoguePanel" type="Panel" parent="UI"]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = -130.0
+offset_right = -50.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="DialogueText" type="Label" parent="UI/DialoguePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = -20.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 15
+text = ""
+autowrap_mode = 2

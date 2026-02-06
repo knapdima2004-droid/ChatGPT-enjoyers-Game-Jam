@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://od8qrtahs1t4"]
+
+[ext_resource type="Texture2D" uid="uid://be60y5ub5d3j0" path="res://Improved_nano_banana_2k_202602060449.jpeg" id="1_1b5vu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eds8k"]
+size = Vector2(2558, 478)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bxssw"]
+size = Vector2(260, 725)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jcbda"]
+size = Vector2(185, 471.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mlr4o"]
+size = Vector2(455, 93)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wwmni"]
+size = Vector2(127, 437.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kn2lv"]
+size = Vector2(129, 1062)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pmod2"]
+size = Vector2(737.5, 414)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_de2hj"]
+size = Vector2(290.5, 462)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vg3kx"]
+size = Vector2(151, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3mnih"]
+size = Vector2(1973.5, 122)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ixims"]
+size = Vector2(725.5, 371)
+
+[node name="Node2D" type="Node2D" unique_id=376558605]
+
+[node name="ImprovedNanoBanana2k202602060449" type="Sprite2D" parent="." unique_id=1662985854]
+position = Vector2(-37, 43)
+texture = ExtResource("1_1b5vu")
+
+[node name="Wall" type="StaticBody2D" parent="ImprovedNanoBanana2k202602060449" unique_id=162844000]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ImprovedNanoBanana2k202602060449/Wall" unique_id=1898817159]
+position = Vector2(92, -516)
+shape = SubResource("RectangleShape2D_eds8k")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="ImprovedNanoBanana2k202602060449/Wall" unique_id=928215384]
+position = Vector2(1238, 23.5)
+shape = SubResource("RectangleShape2D_bxssw")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="ImprovedNanoBanana2k202602060449/Wall" unique_id=2113863267]
+position = Vector2(-1279.5, -529.25)
+shape = SubResource("RectangleShape2D_jcbda")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="ImprovedNanoBanana2k202602060449/Wall" unique_id=2060100075]
+position = Vector2(-964.5, -721.5)
+shape = SubResource("RectangleShape2D_mlr4o")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="ImprovedNanoBanana2k202602060449/Wall" unique_id=1806682286]
+position = Vector2(1319.5, 565.25)
+shape = SubResource("RectangleShape2D_wwmni")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="ImprovedNanoBanana2k202602060449/Wall" unique_id=391046326]
+position = Vector2(-1312.5, 241)
+shape = SubResource("RectangleShape2D_kn2lv")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="ImprovedNanoBanana2k202602060449/Wall" unique_id=999188631]
+position = Vector2(-929.75, 566)
+shape = SubResource("RectangleShape2D_pmod2")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="ImprovedNanoBanana2k202602060449/Wall" unique_id=665187865]
+position = Vector2(-1201.25, 228)
+shape = SubResource("RectangleShape2D_de2hj")
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="ImprovedNanoBanana2k202602060449/Wall" unique_id=804196023]
+position = Vector2(-923.5, 243)
+shape = SubResource("RectangleShape2D_vg3kx")
+
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="ImprovedNanoBanana2k202602060449/Wall" unique_id=758373457]
+position = Vector2(405.25, 702)
+shape = SubResource("RectangleShape2D_3mnih")
+
+[node name="CollisionShape2D11" type="CollisionShape2D" parent="ImprovedNanoBanana2k202602060449/Wall" unique_id=1257521042]
+position = Vector2(340.25, 529.5)
+shape = SubResource("RectangleShape2D_ixims")

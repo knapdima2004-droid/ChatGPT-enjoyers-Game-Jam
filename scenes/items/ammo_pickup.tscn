@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://ammo001"]
+
+[ext_resource type="Script" path="res://scripts/items/pickup.gd" id="1_pickup"]
+
+[node name="AmmoPickup" type="Area2D"]
+collision_layer = 32
+collision_mask = 2
+script = ExtResource("1_pickup")
+pickup_type = 1
+amount = 15.0

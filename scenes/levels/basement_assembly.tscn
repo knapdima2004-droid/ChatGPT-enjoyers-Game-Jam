@@ -1,0 +1,209 @@
+[gd_scene load_steps=10 format=3 uid="uid://cassembly001"]
+
+[ext_resource type="Script" path="res://scripts/levels/basement_assembly.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://professor_laboratory.tscn" id="2_map"]
+[ext_resource type="PackedScene" uid="uid://ctdplayer001" path="res://scenes/player/top_down_player.tscn" id="3_player"]
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="4_interact"]
+[ext_resource type="VideoStreamTheora" path="res://animated-screen/posle_Sobrania_komponentov.ogv" id="5_cutscene"]
+
+[sub_resource type="RectangleShape2D" id="shape_interact"]
+size = Vector2(150, 150)
+
+[sub_resource type="StyleBoxFlat" id="style_objective"]
+bg_color = Color(0.05, 0.05, 0.1, 0.75)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.75, 0.2, 0.6)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="style_dialogue"]
+bg_color = Color(0.03, 0.03, 0.08, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4, 0.75, 1, 0.5)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 20.0
+content_margin_top = 12.0
+content_margin_right = 20.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="style_progress"]
+bg_color = Color(0.05, 0.1, 0.05, 0.75)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3, 1, 0.3, 0.5)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[node name="BasementAssembly" type="Node2D"]
+script = ExtResource("1_level")
+
+[node name="Map" parent="." instance=ExtResource("2_map")]
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(-37, 300)
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="Workbench" type="Area2D" parent="Interactables"]
+position = Vector2(-870, 440)
+collision_layer = 16
+collision_mask = 1
+script = ExtResource("4_interact")
+interaction_text = "E — Workbench"
+one_time = false
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/Workbench"]
+shape = SubResource("shape_interact")
+
+[node name="Door" type="Area2D" parent="Interactables"]
+position = Vector2(1050, 560)
+collision_layer = 16
+collision_mask = 1
+script = ExtResource("4_interact")
+interaction_text = "E — Exit"
+one_time = false
+
+[node name="Shape" type="CollisionShape2D" parent="Interactables/Door"]
+shape = SubResource("shape_interact")
+
+[node name="AssemblySprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(-870, 420)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="ObjectivePanel" type="PanelContainer" parent="UI"]
+offset_left = 20.0
+offset_top = 15.0
+offset_right = 500.0
+offset_bottom = 50.0
+theme_override_styles/panel = SubResource("style_objective")
+
+[node name="ObjectiveLabel" type="Label" parent="UI/ObjectivePanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 15
+text = "Build the device at the workbench"
+
+[node name="ProgressPanel" type="PanelContainer" parent="UI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -220.0
+offset_top = 15.0
+offset_right = -20.0
+offset_bottom = 50.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("style_progress")
+
+[node name="ProgressLabel" type="Label" parent="UI/ProgressPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 1, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 15
+text = "Parts: 0/6"
+horizontal_alignment = 2
+
+[node name="DialoguePanel" type="PanelContainer" parent="UI"]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 80.0
+offset_top = -250.0
+offset_right = -80.0
+offset_bottom = -130.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("style_dialogue")
+
+[node name="DialogueText" type="Label" parent="UI/DialoguePanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.95, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 15
+text = ""
+autowrap_mode = 2
+
+[node name="CutsceneLayer" type="CanvasLayer" parent="."]
+layer = 10
+visible = false
+
+[node name="Background" type="ColorRect" parent="CutsceneLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VideoPlayer" type="VideoStreamPlayer" parent="CutsceneLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("5_cutscene")
+expand = true
+
+[node name="SubtitleLabel" type="Label" parent="CutsceneLayer"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 80.0
+offset_top = -100.0
+offset_right = -80.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 2
+
+[node name="SkipLabel" type="Label" parent="CutsceneLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -160.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = 35.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 0.5)
+theme_override_font_sizes/font_size = 12
+text = "Press E — skip"
+horizontal_alignment = 2

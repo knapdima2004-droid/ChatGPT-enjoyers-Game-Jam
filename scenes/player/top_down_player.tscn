@@ -1,0 +1,61 @@
+[gd_scene load_steps=7 format=3 uid="uid://ctdplayer001"]
+
+[ext_resource type="Script" path="res://scripts/player/top_down_player.gd" id="1_player"]
+[ext_resource type="Texture2D" path="res://person/person_go_down.png" id="2_down"]
+[ext_resource type="Texture2D" path="res://person/person_go_up.png" id="3_up"]
+[ext_resource type="Texture2D" path="res://person/person_go_left.png" id="4_left"]
+[ext_resource type="Texture2D" path="res://person/person_go_right.png" id="5_right"]
+
+[sub_resource type="CircleShape2D" id="shape_body"]
+radius = 8.0
+
+[sub_resource type="CircleShape2D" id="shape_interact"]
+radius = 35.0
+
+[node name="TopDownPlayer" type="CharacterBody2D"]
+collision_layer = 1
+collision_mask = 2
+script = ExtResource("1_player")
+
+[node name="SpriteIdle" type="Sprite2D" parent="."]
+visible = true
+position = Vector2(0, -30)
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("2_down")
+
+[node name="SpriteWalkDown" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -30)
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("2_down")
+
+[node name="SpriteWalkUp" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -30)
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("3_up")
+
+[node name="SpriteWalkLeft" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -30)
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("4_left")
+
+[node name="SpriteWalkRight" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -30)
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("5_right")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("shape_body")
+
+[node name="InteractionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("shape_interact")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.5, 0.5)

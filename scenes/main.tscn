@@ -1,0 +1,324 @@
+[gd_scene load_steps=13 format=3 uid="uid://cmain001"]
+
+[ext_resource type="PackedScene" uid="uid://player001" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://scripts/game_manager.gd" id="2_game_manager"]
+[ext_resource type="PackedScene" uid="uid://zombie001" path="res://scenes/enemies/zombie.tscn" id="3_zombie"]
+[ext_resource type="PackedScene" uid="uid://extraction001" path="res://scenes/world/extraction_point.tscn" id="4_extraction"]
+[ext_resource type="PackedScene" uid="uid://spawner001" path="res://scenes/world/zombie_spawner.tscn" id="5_spawner"]
+[ext_resource type="PackedScene" uid="uid://health001" path="res://scenes/items/health_pickup.tscn" id="6_health"]
+[ext_resource type="PackedScene" uid="uid://ammo001" path="res://scenes/items/ammo_pickup.tscn" id="7_ammo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
+size = Vector2(1600, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
+size = Vector2(20, 900)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_obs1"]
+size = Vector2(100, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_obs2"]
+size = Vector2(160, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_obs3"]
+size = Vector2(240, 80)
+
+[node name="Main" type="Node2D"]
+
+[node name="GameManager" type="Node" parent="."]
+script = ExtResource("2_game_manager")
+soldier_path = NodePath("../Characters/Soldier")
+medic_path = NodePath("../Characters/Medic")
+scientist_path = NodePath("../Characters/Scientist")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Background" type="ColorRect" parent="World"]
+offset_right = 1600.0
+offset_bottom = 900.0
+color = Color(0.1, 0.1, 0.15, 1)
+
+[node name="Walls" type="Node2D" parent="World"]
+
+[node name="WallTop" type="StaticBody2D" parent="World/Walls"]
+position = Vector2(800, 0)
+collision_layer = 1
+
+[node name="ColorRect" type="ColorRect" parent="World/Walls/WallTop"]
+offset_left = -800.0
+offset_top = -20.0
+offset_right = 800.0
+offset_bottom = 0.0
+color = Color(0.25, 0.25, 0.3, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Walls/WallTop"]
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="WallBottom" type="StaticBody2D" parent="World/Walls"]
+position = Vector2(800, 900)
+collision_layer = 1
+
+[node name="ColorRect" type="ColorRect" parent="World/Walls/WallBottom"]
+offset_left = -800.0
+offset_top = 0.0
+offset_right = 800.0
+offset_bottom = 20.0
+color = Color(0.25, 0.25, 0.3, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Walls/WallBottom"]
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="WallLeft" type="StaticBody2D" parent="World/Walls"]
+position = Vector2(0, 450)
+collision_layer = 1
+
+[node name="ColorRect" type="ColorRect" parent="World/Walls/WallLeft"]
+offset_left = -20.0
+offset_top = -450.0
+offset_right = 0.0
+offset_bottom = 450.0
+color = Color(0.25, 0.25, 0.3, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Walls/WallLeft"]
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="WallRight" type="StaticBody2D" parent="World/Walls"]
+position = Vector2(1600, 450)
+collision_layer = 1
+
+[node name="ColorRect" type="ColorRect" parent="World/Walls/WallRight"]
+offset_left = 0.0
+offset_top = -450.0
+offset_right = 20.0
+offset_bottom = 450.0
+color = Color(0.25, 0.25, 0.3, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Walls/WallRight"]
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="Obstacle1" type="StaticBody2D" parent="World/Walls"]
+position = Vector2(400, 300)
+collision_layer = 1
+
+[node name="ColorRect" type="ColorRect" parent="World/Walls/Obstacle1"]
+offset_left = -50.0
+offset_top = -100.0
+offset_right = 50.0
+offset_bottom = 100.0
+color = Color(0.3, 0.3, 0.35, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Walls/Obstacle1"]
+shape = SubResource("RectangleShape2D_obs1")
+
+[node name="Obstacle2" type="StaticBody2D" parent="World/Walls"]
+position = Vector2(1200, 600)
+collision_layer = 1
+
+[node name="ColorRect" type="ColorRect" parent="World/Walls/Obstacle2"]
+offset_left = -80.0
+offset_top = -60.0
+offset_right = 80.0
+offset_bottom = 60.0
+color = Color(0.3, 0.3, 0.35, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Walls/Obstacle2"]
+shape = SubResource("RectangleShape2D_obs2")
+
+[node name="Obstacle3" type="StaticBody2D" parent="World/Walls"]
+position = Vector2(800, 450)
+collision_layer = 1
+
+[node name="ColorRect" type="ColorRect" parent="World/Walls/Obstacle3"]
+offset_left = -120.0
+offset_top = -40.0
+offset_right = 120.0
+offset_bottom = 40.0
+color = Color(0.3, 0.3, 0.35, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Walls/Obstacle3"]
+shape = SubResource("RectangleShape2D_obs3")
+
+[node name="Characters" type="Node2D" parent="."]
+
+[node name="Soldier" parent="Characters" instance=ExtResource("1_player")]
+position = Vector2(150, 200)
+character_type = 0
+
+[node name="Medic" parent="Characters" instance=ExtResource("1_player")]
+position = Vector2(150, 450)
+character_type = 1
+
+[node name="Scientist" parent="Characters" instance=ExtResource("1_player")]
+position = Vector2(150, 700)
+character_type = 2
+
+[node name="ExtractionPoint" parent="." instance=ExtResource("4_extraction")]
+position = Vector2(1500, 450)
+
+[node name="Spawners" type="Node2D" parent="."]
+
+[node name="Spawner1" parent="Spawners" instance=ExtResource("5_spawner")]
+position = Vector2(600, 100)
+spawn_interval = 10.0
+max_zombies = 4
+
+[node name="Spawner2" parent="Spawners" instance=ExtResource("5_spawner")]
+position = Vector2(1000, 800)
+spawn_interval = 12.0
+max_zombies = 4
+
+[node name="Spawner3" parent="Spawners" instance=ExtResource("5_spawner")]
+position = Vector2(1400, 200)
+spawn_interval = 14.0
+max_zombies = 4
+
+[node name="Zombies" type="Node2D" parent="."]
+
+[node name="Zombie1" parent="Zombies" instance=ExtResource("3_zombie")]
+position = Vector2(700, 400)
+
+[node name="Zombie2" parent="Zombies" instance=ExtResource("3_zombie")]
+position = Vector2(1000, 500)
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="Health1" parent="Items" instance=ExtResource("6_health")]
+position = Vector2(300, 150)
+
+[node name="Health2" parent="Items" instance=ExtResource("6_health")]
+position = Vector2(600, 500)
+
+[node name="Health3" parent="Items" instance=ExtResource("6_health")]
+position = Vector2(1000, 300)
+
+[node name="Health4" parent="Items" instance=ExtResource("6_health")]
+position = Vector2(1300, 600)
+
+[node name="Ammo1" parent="Items" instance=ExtResource("7_ammo")]
+position = Vector2(350, 600)
+
+[node name="Ammo2" parent="Items" instance=ExtResource("7_ammo")]
+position = Vector2(550, 250)
+
+[node name="Ammo3" parent="Items" instance=ExtResource("7_ammo")]
+position = Vector2(900, 700)
+
+[node name="Ammo4" parent="Items" instance=ExtResource("7_ammo")]
+position = Vector2(1150, 200)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(800, 450)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="Panel" parent="UI"]
+offset_right = 260.0
+offset_bottom = 130.0
+
+[node name="CharacterLabel" type="Label" parent="UI"]
+offset_left = 10.0
+offset_top = 8.0
+offset_right = 250.0
+offset_bottom = 30.0
+text = "Soldier"
+
+[node name="HealthBar" type="ProgressBar" parent="UI"]
+offset_left = 10.0
+offset_top = 32.0
+offset_right = 250.0
+offset_bottom = 52.0
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="HealthLabel" type="Label" parent="UI"]
+offset_left = 10.0
+offset_top = 54.0
+offset_right = 120.0
+offset_bottom = 74.0
+text = "HP: 100/100"
+
+[node name="DamageLabel" type="Label" parent="UI"]
+offset_left = 130.0
+offset_top = 54.0
+offset_right = 250.0
+offset_bottom = 74.0
+text = "Damage: 25"
+
+[node name="AmmoLabel" type="Label" parent="UI"]
+offset_left = 10.0
+offset_top = 76.0
+offset_right = 250.0
+offset_bottom = 96.0
+text = "Ammo: 30/30"
+
+[node name="StatusLabel" type="Label" parent="UI"]
+offset_left = 10.0
+offset_top = 98.0
+offset_right = 250.0
+offset_bottom = 118.0
+text = "Alive: 3 | Evacuated: 0/3"
+
+[node name="ControlsLabel" type="Label" parent="UI"]
+offset_left = 10.0
+offset_top = 860.0
+offset_right = 700.0
+offset_bottom = 890.0
+text = "WASD - move | LMB/Space - shoot | 1/2/3/Tab - characters | Goal: reach the green zone!"
+
+[node name="EndScreen" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="UI/EndScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.8)
+
+[node name="TitleLabel" type="Label" parent="UI/EndScreen"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 300.0
+offset_right = 200.0
+offset_bottom = 360.0
+grow_horizontal = 2
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="DescriptionLabel" type="Label" parent="UI/EndScreen"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -250.0
+offset_top = 380.0
+offset_right = 250.0
+offset_bottom = 480.0
+grow_horizontal = 2
+text = "Ending description"
+horizontal_alignment = 1
+
+[node name="RestartLabel" type="Label" parent="UI/EndScreen"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 520.0
+offset_right = 150.0
+offset_bottom = 550.0
+grow_horizontal = 2
+text = "Press Space to restart"
+horizontal_alignment = 1

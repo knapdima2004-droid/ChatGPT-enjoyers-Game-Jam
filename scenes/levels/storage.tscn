@@ -1,0 +1,643 @@
+[gd_scene load_steps=12 format=3 uid="uid://cstorage001"]
+
+[ext_resource type="Script" uid="uid://cyg6fxqcxab4m" path="res://scripts/levels/storage.gd" id="1_level"]
+[ext_resource type="PackedScene" uid="uid://yop1inf3xxv5" path="res://sklad2.tscn" id="2_walls"]
+[ext_resource type="PackedScene" uid="uid://ctdplayer001" path="res://scenes/player/top_down_player.tscn" id="3_player"]
+[ext_resource type="Script" uid="uid://cghykopijyoj8" path="res://scripts/world/item_container.gd" id="4_container"]
+[ext_resource type="Script" uid="uid://n1n05oy8kjhk" path="res://scripts/world/interactable.gd" id="5_interact"]
+[ext_resource type="Texture2D" path="res://news_assets/crate.png" id="6_crate"]
+[ext_resource type="Texture2D" path="res://news_assets/door.png" id="7_door"]
+
+[sub_resource type="RectangleShape2D" id="shape_container"]
+size = Vector2(120, 120)
+
+[sub_resource type="StyleBoxFlat" id="style_objective"]
+bg_color = Color(0.08, 0.12, 0.2, 0.9)
+border_width_left = 3
+border_color = Color(0.3, 0.7, 1, 0.8)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="style_itemlist"]
+bg_color = Color(0.06, 0.08, 0.14, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25, 0.5, 0.7, 0.6)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="style_dialogue"]
+bg_color = Color(0.05, 0.05, 0.12, 0.95)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 3
+border_width_bottom = 1
+border_color = Color(0.4, 0.6, 1, 0.7)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 20.0
+content_margin_top = 14.0
+content_margin_right = 20.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxFlat" id="style_radio"]
+bg_color = Color(0.1, 0.06, 0.02, 0.9)
+border_width_left = 3
+border_color = Color(0.8, 0.5, 0.1, 0.8)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[node name="Storage" type="Node2D"]
+script = ExtResource("1_level")
+
+[node name="Map" parent="." instance=ExtResource("2_walls")]
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(1090, 1280)
+
+[node name="Containers" type="Node2D" parent="."]
+
+; === Container 1: On upper left shelf (Coil) ===
+[node name="Container1" type="Area2D" parent="Containers"]
+position = Vector2(620, 620)
+collision_layer = 16
+collision_mask = 1
+script = ExtResource("4_container")
+item_name = "Coil"
+order_number = 1
+
+[node name="Visual" type="Sprite2D" parent="Containers/Container1"]
+texture = ExtResource("6_crate")
+scale = Vector2(0.09, 0.09)
+
+[node name="PromptLabel" type="Label" parent="Containers/Container1"]
+visible = false
+offset_left = -90.0
+offset_top = -85.0
+offset_right = 90.0
+offset_bottom = -55.0
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.95, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "E — Open"
+horizontal_alignment = 1
+
+[node name="OrderLabel" type="Label" parent="Containers/Container1"]
+visible = false
+offset_left = -80.0
+offset_top = 45.0
+offset_right = 80.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = ""
+horizontal_alignment = 1
+
+[node name="Shape" type="CollisionShape2D" parent="Containers/Container1"]
+shape = SubResource("shape_container")
+
+; === Container 2: On lower left shelf (Capacitor) ===
+[node name="Container2" type="Area2D" parent="Containers"]
+position = Vector2(680, 980)
+collision_layer = 16
+collision_mask = 1
+script = ExtResource("4_container")
+item_name = "Capacitor"
+order_number = 2
+
+[node name="Visual" type="Sprite2D" parent="Containers/Container2"]
+texture = ExtResource("6_crate")
+scale = Vector2(0.09, 0.09)
+
+[node name="PromptLabel" type="Label" parent="Containers/Container2"]
+visible = false
+offset_left = -90.0
+offset_top = -85.0
+offset_right = 90.0
+offset_bottom = -55.0
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.95, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "E — Open"
+horizontal_alignment = 1
+
+[node name="OrderLabel" type="Label" parent="Containers/Container2"]
+visible = false
+offset_left = -80.0
+offset_top = 45.0
+offset_right = 80.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = ""
+horizontal_alignment = 1
+
+[node name="Shape" type="CollisionShape2D" parent="Containers/Container2"]
+shape = SubResource("shape_container")
+
+; === Container 3: Behind generator at top (Copper Wire) ===
+[node name="Container3" type="Area2D" parent="Containers"]
+position = Vector2(1380, 310)
+collision_layer = 16
+collision_mask = 1
+script = ExtResource("4_container")
+item_name = "CopperWire"
+order_number = 3
+
+[node name="Visual" type="Sprite2D" parent="Containers/Container3"]
+texture = ExtResource("6_crate")
+scale = Vector2(0.09, 0.09)
+
+[node name="PromptLabel" type="Label" parent="Containers/Container3"]
+visible = false
+offset_left = -90.0
+offset_top = -85.0
+offset_right = 90.0
+offset_bottom = -55.0
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.95, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "E — Open"
+horizontal_alignment = 1
+
+[node name="OrderLabel" type="Label" parent="Containers/Container3"]
+visible = false
+offset_left = -80.0
+offset_top = 45.0
+offset_right = 80.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = ""
+horizontal_alignment = 1
+
+[node name="Shape" type="CollisionShape2D" parent="Containers/Container3"]
+shape = SubResource("shape_container")
+
+; === Container 4: On right shelf (Battery Cell) ===
+[node name="Container4" type="Area2D" parent="Containers"]
+position = Vector2(1600, 700)
+collision_layer = 16
+collision_mask = 1
+script = ExtResource("4_container")
+item_name = "BatteryCell"
+order_number = 4
+
+[node name="Visual" type="Sprite2D" parent="Containers/Container4"]
+texture = ExtResource("6_crate")
+scale = Vector2(0.09, 0.09)
+
+[node name="PromptLabel" type="Label" parent="Containers/Container4"]
+visible = false
+offset_left = -90.0
+offset_top = -85.0
+offset_right = 90.0
+offset_bottom = -55.0
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.95, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "E — Open"
+horizontal_alignment = 1
+
+[node name="OrderLabel" type="Label" parent="Containers/Container4"]
+visible = false
+offset_left = -80.0
+offset_top = 45.0
+offset_right = 80.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = ""
+horizontal_alignment = 1
+
+[node name="Shape" type="CollisionShape2D" parent="Containers/Container4"]
+shape = SubResource("shape_container")
+
+; === Container 5: Among wooden crates on right (Shield Plate) ===
+[node name="Container5" type="Area2D" parent="Containers"]
+position = Vector2(2200, 530)
+collision_layer = 16
+collision_mask = 1
+script = ExtResource("4_container")
+item_name = "ShieldPlate"
+order_number = 5
+
+[node name="Visual" type="Sprite2D" parent="Containers/Container5"]
+texture = ExtResource("6_crate")
+scale = Vector2(0.09, 0.09)
+
+[node name="PromptLabel" type="Label" parent="Containers/Container5"]
+visible = false
+offset_left = -90.0
+offset_top = -85.0
+offset_right = 90.0
+offset_bottom = -55.0
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.95, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "E — Open"
+horizontal_alignment = 1
+
+[node name="OrderLabel" type="Label" parent="Containers/Container5"]
+visible = false
+offset_left = -80.0
+offset_top = 45.0
+offset_right = 80.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = ""
+horizontal_alignment = 1
+
+[node name="Shape" type="CollisionShape2D" parent="Containers/Container5"]
+shape = SubResource("shape_container")
+
+; === Container 6: On workbench bottom-right (Circuit Board) ===
+[node name="Container6" type="Area2D" parent="Containers"]
+position = Vector2(1950, 1400)
+collision_layer = 16
+collision_mask = 1
+script = ExtResource("4_container")
+item_name = "CircuitBoard"
+order_number = 6
+
+[node name="Visual" type="Sprite2D" parent="Containers/Container6"]
+texture = ExtResource("6_crate")
+scale = Vector2(0.09, 0.09)
+
+[node name="PromptLabel" type="Label" parent="Containers/Container6"]
+visible = false
+offset_left = -90.0
+offset_top = -85.0
+offset_right = 90.0
+offset_bottom = -55.0
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.95, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "E — Open"
+horizontal_alignment = 1
+
+[node name="OrderLabel" type="Label" parent="Containers/Container6"]
+visible = false
+offset_left = -80.0
+offset_top = 45.0
+offset_right = 80.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = ""
+horizontal_alignment = 1
+
+[node name="Shape" type="CollisionShape2D" parent="Containers/Container6"]
+shape = SubResource("shape_container")
+
+; === Fake 1: On lower left shelf (decoy) ===
+[node name="FakeContainer1" type="Area2D" parent="Containers"]
+position = Vector2(550, 1100)
+collision_layer = 16
+collision_mask = 1
+script = ExtResource("4_container")
+item_name = ""
+is_fake = true
+
+[node name="Visual" type="Sprite2D" parent="Containers/FakeContainer1"]
+texture = ExtResource("6_crate")
+scale = Vector2(0.09, 0.09)
+
+[node name="PromptLabel" type="Label" parent="Containers/FakeContainer1"]
+visible = false
+offset_left = -90.0
+offset_top = -85.0
+offset_right = 90.0
+offset_bottom = -55.0
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.95, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "E — Open"
+horizontal_alignment = 1
+
+[node name="OrderLabel" type="Label" parent="Containers/FakeContainer1"]
+visible = false
+offset_left = -80.0
+offset_top = 45.0
+offset_right = 80.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.3, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = ""
+horizontal_alignment = 1
+
+[node name="Shape" type="CollisionShape2D" parent="Containers/FakeContainer1"]
+shape = SubResource("shape_container")
+
+; === Fake 2: On lower right shelf (decoy) ===
+[node name="FakeContainer2" type="Area2D" parent="Containers"]
+position = Vector2(1550, 1000)
+collision_layer = 16
+collision_mask = 1
+script = ExtResource("4_container")
+item_name = ""
+is_fake = true
+
+[node name="Visual" type="Sprite2D" parent="Containers/FakeContainer2"]
+texture = ExtResource("6_crate")
+scale = Vector2(0.09, 0.09)
+
+[node name="PromptLabel" type="Label" parent="Containers/FakeContainer2"]
+visible = false
+offset_left = -90.0
+offset_top = -85.0
+offset_right = 90.0
+offset_bottom = -55.0
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.95, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "E — Open"
+horizontal_alignment = 1
+
+[node name="OrderLabel" type="Label" parent="Containers/FakeContainer2"]
+visible = false
+offset_left = -80.0
+offset_top = 45.0
+offset_right = 80.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.3, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = ""
+horizontal_alignment = 1
+
+[node name="Shape" type="CollisionShape2D" parent="Containers/FakeContainer2"]
+shape = SubResource("shape_container")
+
+; === Fake 3: Near lockers on left (trap) ===
+[node name="FakeContainer3" type="Area2D" parent="Containers"]
+position = Vector2(200, 700)
+collision_layer = 16
+collision_mask = 1
+script = ExtResource("4_container")
+item_name = ""
+is_fake = true
+
+[node name="Visual" type="Sprite2D" parent="Containers/FakeContainer3"]
+texture = ExtResource("6_crate")
+scale = Vector2(0.09, 0.09)
+
+[node name="PromptLabel" type="Label" parent="Containers/FakeContainer3"]
+visible = false
+offset_left = -90.0
+offset_top = -85.0
+offset_right = 90.0
+offset_bottom = -55.0
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.95, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "E — Open"
+horizontal_alignment = 1
+
+[node name="OrderLabel" type="Label" parent="Containers/FakeContainer3"]
+visible = false
+offset_left = -80.0
+offset_top = 45.0
+offset_right = 80.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.3, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = ""
+horizontal_alignment = 1
+
+[node name="Shape" type="CollisionShape2D" parent="Containers/FakeContainer3"]
+shape = SubResource("shape_container")
+
+; === EXIT ===
+[node name="ExitDoor" type="Area2D" parent="."]
+position = Vector2(420, 260)
+collision_layer = 16
+collision_mask = 1
+script = ExtResource("5_interact")
+interaction_text = "E — EXIT"
+one_time = false
+
+[node name="Visual" type="Sprite2D" parent="ExitDoor"]
+texture = ExtResource("7_door")
+scale = Vector2(0.18, 0.18)
+
+[node name="Label" type="Label" parent="ExitDoor"]
+offset_left = -70.0
+offset_top = -70.0
+offset_right = 70.0
+offset_bottom = -35.0
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.3, 1, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "EXIT"
+horizontal_alignment = 1
+
+[node name="Shape" type="CollisionShape2D" parent="ExitDoor"]
+shape = SubResource("shape_container")
+
+; ==== UI ====
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="ObjectivePanel" type="PanelContainer" parent="UI"]
+offset_left = 20.0
+offset_top = 15.0
+offset_right = 420.0
+offset_bottom = 45.0
+theme_override_styles/panel = SubResource("style_objective")
+
+[node name="ObjectiveLabel" type="Label" parent="UI/ObjectivePanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.85, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 16
+text = ""
+
+[node name="WaveIndicator" type="Label" parent="UI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -220.0
+offset_top = 15.0
+offset_right = -20.0
+offset_bottom = 40.0
+grow_horizontal = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 16
+text = ""
+horizontal_alignment = 2
+
+; === TIMER ===
+[node name="TimerBar" type="ProgressBar" parent="UI"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 240.0
+offset_top = 55.0
+offset_right = -240.0
+offset_bottom = 72.0
+grow_horizontal = 2
+max_value = 90.0
+value = 90.0
+show_percentage = false
+
+[node name="TimerLabel" type="Label" parent="UI"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 72.0
+offset_bottom = 95.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.7, 1, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 18
+text = "1:30"
+horizontal_alignment = 1
+
+; === PARTS LIST ===
+[node name="ItemListPanel" type="PanelContainer" parent="UI"]
+offset_left = 20.0
+offset_top = 100.0
+offset_right = 240.0
+offset_bottom = 300.0
+theme_override_styles/panel = SubResource("style_itemlist")
+
+[node name="ItemList" type="Label" parent="UI/ItemListPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.5)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 14
+text = ""
+
+; === RADIO ===
+[node name="RadioPanel" type="PanelContainer" parent="UI"]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -75.0
+offset_right = 250.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("style_radio")
+
+[node name="RadioLabel" type="Label" parent="UI/RadioPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.7, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 15
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 2
+
+; === "RULES DON'T APPLY" LABEL ===
+[node name="RuleBreakLabel" type="Label" parent="UI"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -30.0
+offset_right = 300.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.2, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 32
+text = "THE RULES DON'T APPLY HERE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+; === GLITCH OVERLAY ===
+[node name="GlitchOverlay" type="ColorRect" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+; === DIALOGUE ===
+[node name="DialoguePanel" type="PanelContainer" parent="UI"]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 80.0
+offset_top = -250.0
+offset_right = -80.0
+offset_bottom = -130.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("style_dialogue")
+
+[node name="DialogueText" type="Label" parent="UI/DialoguePanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.92, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.5)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 16
+text = ""
+autowrap_mode = 2

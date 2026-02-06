@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://extraction001"]
+
+[ext_resource type="Script" path="res://scripts/world/extraction_point.gd" id="1_extraction"]
+
+[node name="ExtractionPoint" type="Area2D" groups=["extraction_points"]]
+script = ExtResource("1_extraction")

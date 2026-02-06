@@ -1,0 +1,57 @@
+[gd_scene load_steps=8 format=3 uid="uid://player001"]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
+[ext_resource type="Texture2D" uid="uid://soldier001" path="res://photo/photo_12_2026-02-05_19-29-41.jpg" id="2_soldier"]
+[ext_resource type="Texture2D" uid="uid://medic001" path="res://photo/photo_2_2026-02-05_19-32-26.jpg" id="3_medic"]
+[ext_resource type="Texture2D" uid="uid://scientist001" path="res://photo/photo_1_2026-02-05_19-29-41.jpg" id="4_scientist"]
+[ext_resource type="Shader" path="res://shaders/remove_white.gdshader" id="5_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_remove_white"]
+shader = ExtResource("5_shader")
+shader_parameter/threshold = 0.9
+shader_parameter/softness = 0.1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_collision"]
+size = Vector2(24, 40)
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_player")
+
+[node name="SoldierSprite" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_remove_white")
+position = Vector2(0, -5)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_soldier")
+hframes = 7
+frame = 0
+
+[node name="MedicSprite" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_remove_white")
+position = Vector2(0, -5)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_medic")
+hframes = 10
+frame = 0
+
+[node name="ScientistSprite" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_remove_white")
+position = Vector2(0, -5)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("4_scientist")
+hframes = 4
+frame = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_collision")
+
+[node name="ShootTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="AnimationTimer" type="Timer" parent="."]
+wait_time = 0.15
+autostart = true

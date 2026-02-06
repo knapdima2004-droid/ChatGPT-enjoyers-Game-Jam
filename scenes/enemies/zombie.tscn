@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3 uid="uid://zombie001"]
+
+[ext_resource type="Script" path="res://scripts/enemies/zombie.gd" id="1_zombie"]
+[ext_resource type="Texture2D" uid="uid://newzombie001" path="res://photo/new zombie animation.png" id="2_zombie"]
+[ext_resource type="Shader" path="res://shaders/remove_white.gdshader" id="3_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_remove_white"]
+shader = ExtResource("3_shader")
+shader_parameter/threshold = 0.92
+shader_parameter/softness = 0.08
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_collision"]
+radius = 25.0
+
+[node name="Zombie" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_zombie")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_remove_white")
+position = Vector2(0, -10)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_zombie")
+hframes = 2
+vframes = 2
+frame = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_collision")
+
+[node name="AttackTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="AnimationTimer" type="Timer" parent="."]
+wait_time = 0.2
+autostart = true
